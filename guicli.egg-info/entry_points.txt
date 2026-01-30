@@ -1,0 +1,2 @@
+[console_scripts]
+guicli = guicli.cli:main

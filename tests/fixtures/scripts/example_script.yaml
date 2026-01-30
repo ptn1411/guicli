@@ -1,0 +1,50 @@
+# Example guicli automation script
+version: "1.0"
+
+config:
+  jitter: 5
+  speed: 1.2
+  timeout: 15
+
+steps:
+  - type: desktop.click
+    x: 500
+    y: 400
+    button: left
+    jitter: 3  # Override config
+    
+  - type: desktop.type
+    text: "Hello World"
+    delay_min: 0.08
+    delay_max: 0.15
+    
+  - type: desktop.hotkey
+    keys: ["ctrl", "a"]
+    
+  - type: wait
+    seconds: "1-2"  # Random in range
+    
+  - type: desktop.find_click
+    template: "buttons/ok.png"
+    threshold: 0.85
+    retries: 5
+    timeout: 10
+    
+  - type: web.navigate
+    url: "https://example.com"
+    
+  - type: web.click
+    selector: "text=Login"
+    timeout: 5
+    
+  - type: web.type
+    selector: "#username"
+    text: "user123"
+    human:
+      jitter: 2
+      delay_min: 0.05
+      delay_max: 0.18
+      
+  - type: screenshot
+    output: "screenshots/result.png"
+    full_page: true

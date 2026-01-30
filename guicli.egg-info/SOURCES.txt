@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+guicli/__init__.py
+guicli/cli.py
+guicli/config.py
+guicli/cv_module.py
+guicli/exceptions.py
+guicli/humanizer.py
+guicli/logger.py
+guicli/orchestrator.py
+guicli/script_parser.py
+guicli.egg-info/PKG-INFO
+guicli.egg-info/SOURCES.txt
+guicli.egg-info/dependency_links.txt
+guicli.egg-info/entry_points.txt
+guicli.egg-info/requires.txt
+guicli.egg-info/top_level.txt

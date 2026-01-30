@@ -1,0 +1,88 @@
+Metadata-Version: 2.4
+Name: guicli
+Version: 0.1.0
+Summary: CLI tool for human-like UI automation on desktop and web
+Author: guicli team
+License: MIT
+Keywords: automation,ui,cli,desktop,web,testing
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: click>=8.0.0
+Requires-Dist: pyautogui>=0.9.50
+Requires-Dist: pynput>=1.7.0
+Requires-Dist: playwright>=1.40.0
+Requires-Dist: opencv-python>=4.8.0
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: hypothesis>=6.0.0
+Requires-Dist: pytest>=7.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0.0; extra == "dev"
+Requires-Dist: pytest-cov>=4.0.0; extra == "dev"
+Requires-Dist: hypothesis>=6.0.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Requires-Dist: flake8>=6.0.0; extra == "dev"
+Requires-Dist: mypy>=1.0.0; extra == "dev"
+
+# guicli
+
+CLI tool for human-like UI automation on desktop and web.
+
+## Features
+
+- Desktop automation (PyAutoGUI, pynput)
+- Web automation (Playwright)
+- Computer vision template matching (OpenCV)
+- Human-like behavior simulation (jitter, easing, delays)
+- Script execution (YAML/JSON)
+- Cross-platform support (Windows, macOS, Linux)
+
+## Installation
+
+```bash
+pip install -e .
+```
+
+For Playwright browser support:
+```bash
+playwright install chromium
+```
+
+## Usage
+
+```bash
+# Basic commands
+guicli click --x 100 --y 200
+guicli move --x 500 --y 300
+guicli type --text "Hello World"
+
+# Run a script
+guicli run --script automation.yaml
+
+# Get help
+guicli --help
+```
+
+## Development
+
+Install development dependencies:
+```bash
+pip install -e ".[dev]"
+```
+
+Run tests:
+```bash
+pytest
+```
+
+## License
+
+MIT

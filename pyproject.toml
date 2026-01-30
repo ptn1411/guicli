@@ -1,0 +1,101 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "guicli"
+version = "0.2.0"
+description = "CLI tool for human-like UI automation on desktop and web"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "guicli team"}
+]
+keywords = ["automation", "ui", "cli", "desktop", "web", "testing", "rpa"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Desktop Environment",
+]
+
+dependencies = [
+    "click>=8.1.7",
+    "pyautogui>=0.9.54",
+    "pynput>=1.7.7",
+    "playwright>=1.50.0",
+    "opencv-python>=4.10.0",
+    "pyyaml>=6.0.2",
+    "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+memory = [
+    "psutil>=6.1.0",
+]
+ocr = [
+    "pytesseract>=0.3.13",
+    "pillow>=11.0.0",
+]
+all = [
+    "psutil>=6.1.0",
+    "pytesseract>=0.3.13",
+    "pillow>=11.0.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "pytest-asyncio>=0.24.0",
+    "hypothesis>=6.120.0",
+    "black>=24.10.0",
+    "ruff>=0.8.0",
+    "mypy>=1.14.0",
+    "psutil>=6.1.0",
+]
+
+[project.scripts]
+guicli = "guicli.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/guicli/guicli"
+Documentation = "https://guicli.github.io/guicli"
+Repository = "https://github.com/guicli/guicli"
+Issues = "https://github.com/guicli/guicli/issues"
+
+[tool.setuptools]
+packages = ["guicli", "guicli.adapters", "guicli.models", "guicli.utils"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311', 'py312', 'py313']
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true

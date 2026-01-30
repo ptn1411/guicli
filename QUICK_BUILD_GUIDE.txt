@@ -1,0 +1,109 @@
+================================================================================
+                    guicli Build System - Quick Reference
+================================================================================
+
+WINDOWS USERS
+-------------
+1. Install dependencies:
+   python -m pip install -e .
+   python -m pip install pyinstaller
+
+2. Build full version:
+   build.bat build-win
+   OR
+   python build.py build-win
+
+3. Build lightweight (no web):
+   build.bat build-no-web
+   OR
+   python build.py build-no-web
+
+4. Test build:
+   build.bat test
+   OR
+   python test_build.py
+
+Output: dist\guicli.exe (or dist\guicli-noweb.exe)
+
+================================================================================
+
+macOS USERS
+-----------
+1. Install dependencies:
+   python3 -m pip install -e .
+   python3 -m pip install pyinstaller
+
+2. Build full version:
+   make build-mac
+   OR
+   python3 build.py build-mac
+
+3. Build with code signing:
+   make build-mac CODESIGN_IDENTITY="Developer ID Application: Your Name"
+   OR
+   python3 build.py build-mac --sign "Developer ID Application: Your Name"
+
+4. Build lightweight (no web):
+   make build-no-web
+   OR
+   python3 build.py build-no-web
+
+5. Test build:
+   python3 test_build.py
+
+Output: dist/guicli (or dist/guicli-noweb)
+
+IMPORTANT: Grant Accessibility permission in System Preferences!
+
+================================================================================
+
+LINUX USERS
+-----------
+1. Install dependencies:
+   python3 -m pip install -e .
+   python3 -m pip install pyinstaller
+
+2. Build full version:
+   make build-linux
+   OR
+   python3 build.py build-linux
+
+3. Build lightweight (no web):
+   make build-no-web
+   OR
+   python3 build.py build-no-web
+
+4. Test build:
+   python3 test_build.py
+
+Output: dist/guicli (or dist/guicli-noweb)
+
+IMPORTANT: Ensure X11 or Wayland is available!
+
+================================================================================
+
+BINARY SIZES
+------------
+Full version (with Chromium):    ~150-200 MB
+Lightweight (desktop only):      ~40-50 MB
+
+================================================================================
+
+TROUBLESHOOTING
+---------------
+Build fails?
+  - Check dependencies: pip install -e .
+  - Check PyInstaller: pip install pyinstaller
+  - Check Python version: python --version (need 3.8+)
+
+Binary too large?
+  - Use build-no-web for smaller size
+  - UPX compression is enabled by default
+
+Playwright not working?
+  - Run: python -m playwright install chromium
+  - Check browser cache directory exists
+
+For detailed help, see BUILD.md
+
+================================================================================
